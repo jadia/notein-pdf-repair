@@ -27,24 +27,35 @@ When **Notein** exports an annotated PDF it silently introduces three bugs:
 
 ***
 
+## Solution
+
+This project provides a surgical fix for Notein's export logic by comparing the annotated export against the original source book to restore professional-grade navigation.
+
+### `fix_pdf_annotations.py`
+Removes the distracting black borders around hyperlinks that appear in strict renderers like **Adobe Acrobat Reader** and the native **Gnome PDF viewer** on Ubuntu. It also corrects the "zoom snap" issue: while Notein's default export forces a high-magnification zoom when clicking links (often disorienting on mobile screens), this script restores the original PDF behavior where navigation jumps to the correct page while preserving your current, comfortable zoom level.
+
+### `sync_pdf_navigation.py`
+Notein's export process unfortunately strips the entire `/Names/Dests` lookup table, which is critical for resolving named destinations (like "Chapter 1" or "Index"). This script recovers that lost information by using the **original clean PDF** as a reference. It copies the entire navigation structure—including the Table of Contents (TOC), page labels, and named destinations—and transplants them into the Notein-exported copy, making the document fully functional again in viewers like **Google Drive**.
+
+***
+
 ## Tools
 
 ### `fix_pdf_annotations.py`
 
-Fixes issues #1 and #2.
+Fixes issues #1 and #2 by cleaning up annotation metadata.
 
 - Zeros the `/Border` array (`[0,0,0]`) on every `/Link` annotation
 - Removes stale `/BS` (Border Style) dictionaries that override `/Border`
-- Optionally replaces `/XYZ zoom=1` destinations with `/XYZ zoom=null` (inherit viewer zoom)
+- Optionally replaces `/XYZ zoom=1` destinations with `/XYZ zoom=null` (restores "inherit zoom" behavior)
 
 ### `sync_pdf_navigation.py`
 
-Fixes issue #3 — and is useful any time you want to restore the original
-book's navigation into a newly exported Notein copy.
+Fixes issue #3 by using the **original PDF** as a source of truth to restore broken navigation.
 
-- Transplants `/Names/Dests` (named destination lookup table) from the original PDF
-- Transplants `/Outlines` (bookmark / TOC tree) from the original PDF
-- Transplants `/PageLabels` (page numbering scheme, e.g. Roman numerals for front matter)
+- Transplants the full `/Names/Dests` table (named destination lookup) from the original PDF
+- Transplants the original `/Outlines` (bookmark / TOC tree)
+- Transplants original `/PageLabels` (e.g., Roman numerals for front matter)
 - Rewrites all page indirect-references from original page objects → annotated page objects
   (both PDFs must have the same page count)
 
