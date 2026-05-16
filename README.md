@@ -65,8 +65,7 @@ Fixes issue #3 by using the **original PDF** as a source of truth to restore bro
 
 ### 1. Prerequisites
 
-Install [`uv`](https://docs.astral.sh/uv/getting-started/installation/) if you
-haven't already:
+Install [`uv`](https://docs.astral.sh/uv/getting-started/installation/) if you haven't already:
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -74,13 +73,25 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 ### 2. Set up the project
 
+Install the required dependencies (including `pikepdf` and `streamlit`):
+
 ```bash
-# Clone or download the repository, then:
-uv init .
-uv add pikepdf
+uv sync
 ```
 
-### 3. Run interactively (recommended for first use)
+### 3. Run via Web UI (Highly Recommended)
+
+Launch the beautiful, interactive dashboard in your web browser:
+
+```bash
+uv run streamlit run app.py
+```
+
+This starts a local development server at **`http://localhost:8501`** and opens the PDF Repair dashboard automatically.
+
+### 4. Run via Terminal (Interactive CLI)
+
+If you prefer using the terminal, both scripts remain fully functional as guided CLIs:
 
 ```bash
 # Fix black borders (and optionally the zoom snap):
@@ -90,8 +101,7 @@ uv run python fix_pdf_annotations.py
 uv run python sync_pdf_navigation.py
 ```
 
-Both scripts will walk you through the options with prompts.
-Drag-and-drop file paths work in most terminals.
+Both scripts walk you through the options with guided prompts. Drag-and-drop file paths work in most terminal emulators.
 
 ***
 

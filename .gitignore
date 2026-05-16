@@ -8,3 +8,11 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Streamlit
+.streamlit/
+
+# User PDFs
+*.pdf
+!FastAPI*.pdf
+
