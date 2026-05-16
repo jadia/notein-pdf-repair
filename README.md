@@ -21,6 +21,10 @@ When **Notein** exports an annotated PDF it silently introduces three bugs:
 | 2 | Clicking an internal link zooms into a specific word instead of jumping to the page | Notein inlines `/XYZ zoom=1` (hardcoded 100% magnification) on every new link annotation instead of using `null` (inherit viewer zoom). |
 | 3 | Internal navigation is broken in Google Drive's PDF viewer | Notein drops the `/Names/Dests` lookup table from the PDF catalog. Named destinations like `"ch01"` can no longer resolve, so the Drive viewer silently fails. The original `/Outlines` (TOC sidebar) is also replaced with a degraded copy. |
 
+
+![TOC Black Border](images/README-image-1.png)
+
+
 ***
 
 ## Tools
