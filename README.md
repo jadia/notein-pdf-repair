@@ -1,10 +1,13 @@
-# pdf-annotation-tools
+# Notein Exported PDF Navigation Fix
 
 A pair of Python utilities that fix navigation and rendering artifacts introduced
 by **Notein** (and similar PDF annotation apps) when they export annotated PDFs.
 
 Both scripts are interactive when run with no arguments, and support full CLI
-usage for scripting and batch processing.
+usage for scripting and batch processing.   
+
+[Notein：Handwriting Notes & PDF Android App | Play Store](https://play.google.com/store/apps/details?id=com.orion.notein.global)
+
 
 ***
 

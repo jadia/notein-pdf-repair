@@ -51,7 +51,7 @@ Flags:
     --skip-names       Copy /Outlines only; leave the /Names/Dests table untouched
     --no-banner        Suppress the ASCII banner
 
-Author : github.com/yourhandle
+Author : Nitish
 License: MIT
 """
 

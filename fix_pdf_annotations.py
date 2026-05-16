@@ -66,7 +66,7 @@ Flags:
     --fix-zoom      Also fix /XYZ zoom=1 destinations (restores original zoom behaviour)
     --no-banner     Suppress the ASCII banner (useful for CI / scripting)
 
-Author : github.com/yourhandle
+Author : Nitish
 License: MIT
 """
 
