@@ -63,3 +63,23 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 ---
 
 **These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
+
+---
+
+## 5. PDF Restoration & Safety Guidelines (Project Decisions)
+
+When modifying or enhancing PDF processing scripts in this codebase, strict preservation of **user annotations** and **document integrity** must take precedence over comprehensive feature restoration.
+
+### 🛡️ Core Safety Stance
+If a PDF catalog key sync or metadata transplantation carries any risk of overwriting or corrupting Notein annotations, page content streams, or user drawing vectors, **do not touch it.** Maintain absolute separation between annotation layers and navigation layers.
+
+### ❌ Absolute Don'ts (Strict Constraints)
+*   **DO NOT copy `/StructTreeRoot` (Accessibility Tag Tree)**: The Tagged PDF structure tree points to exact stream offsets and content MCIDs inside original page streams. Since Notein completely rewrites and regenerates page streams upon export, copying `/StructTreeRoot` will point to broken/non-existent objects, leading to corrupted accessibility tags and direct PDF reader crashes. We intentionally omit it to guarantee 100% file stability.
+*   **DO NOT recompress content streams**: When saving repaired files in `fix_pdf_annotations.py`, never pass `recompress_streams=True` to `pdf.save()`. This prevents any modification or corruption of Notein's handwritten `/Ink` stylus drawing stream coordinates.
+*   **DO NOT modify non-Link annotations**: During border/zoom correction loops, ignore all annotations where `/Subtype != /Link` (e.g. `/Ink`, `/Highlight`, `/Popup`, etc.).
+*   **DO NOT mutate arrays in-place**: In `pikepdf`, in-place index mutation of coordinate arrays (e.g., `dest_obj[4] = None`) often fails to propagate inside pybind11 wrappers. Always allocate a brand-new `pikepdf.Array` object and re-assign it to the target key.
+
+###  Do's (Best Practices)
+*   **DO unwrap `ObjectHelper` instances**: Always wrap type checks in a `try...except TypeError` block to unwrap `.obj` from Page, Dictionary, or other proxy `ObjectHelper` wrappers before querying properties like `.objgen` or using them in `annot.make_indirect()`.
+*   **DO enforce exact page count alignment**: Always verify `len(orig.pages) == len(annot.pages)` before syncing navigation metadata. Transplanting named references across mismatching page allocations corrupts the file.
+*   **DO perform a zero-overwrite backup**: Always use `--inplace` with `backup_original()` so that `.bkp.pdf` files are safely created before files are overwritten.

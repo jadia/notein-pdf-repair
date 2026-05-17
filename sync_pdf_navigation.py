@@ -136,6 +136,10 @@ def sync_navigation(
         "named_dests_copied":   0,
         "outline_items_copied": 0,
         "page_labels_copied":   False,
+        "lang_copied":          False,
+        "page_layout_copied":   False,
+        "viewer_prefs_copied":  False,
+        "metadata_copied":      False,
         "errors":               0,
     }
 
@@ -314,6 +318,40 @@ def sync_navigation(
             except Exception:
                 stats["errors"] += 1
 
+        # ── Sync Safe Document-Level Catalog Keys ────────────────────────
+        if "/Lang" in orig_root:
+            try:
+                new_lang = transplant_smart(orig_root["/Lang"])
+                annot_root["/Lang"] = annot.make_indirect(new_lang)
+                stats["lang_copied"] = True
+            except Exception:
+                stats["errors"] += 1
+
+        if "/PageLayout" in orig_root:
+            try:
+                new_layout = transplant_smart(orig_root["/PageLayout"])
+                annot_root["/PageLayout"] = annot.make_indirect(new_layout)
+                stats["page_layout_copied"] = True
+            except Exception:
+                stats["errors"] += 1
+
+        if "/ViewerPreferences" in orig_root:
+            try:
+                new_prefs = transplant_smart(orig_root["/ViewerPreferences"])
+                annot_root["/ViewerPreferences"] = annot.make_indirect(new_prefs)
+                stats["viewer_prefs_copied"] = True
+            except Exception:
+                stats["errors"] += 1
+
+        try:
+            with orig.open_metadata() as orig_meta:
+                with annot.open_metadata() as annot_meta:
+                    for k, v in orig_meta.items():
+                        annot_meta[k] = v
+            stats["metadata_copied"] = True
+        except Exception:
+            pass
+
         # ── Write output ─────────────────────────────────────────────────
         annot.save(output_path)
 
@@ -355,6 +393,10 @@ def print_summary(
     row("Named dests copied",       stats["named_dests_copied"],   highlight=True)
     row("TOC items copied",         stats["outline_items_copied"], highlight=True)
     row("Page labels copied",       "yes" if stats["page_labels_copied"] else "no")
+    row("Document lang copied",     "yes" if stats["lang_copied"] else "no")
+    row("Page layout copied",       "yes" if stats["page_layout_copied"] else "no")
+    row("Viewer prefs copied",      "yes" if stats["viewer_prefs_copied"] else "no")
+    row("Metadata copied",          "yes" if stats["metadata_copied"] else "no")
     if stats["errors"]:
         row("Errors / warnings",    stats["errors"],               highlight=True)
     print(f"  ├{'─'*W}┤")

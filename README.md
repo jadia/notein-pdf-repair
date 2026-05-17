@@ -40,6 +40,9 @@ Notein's export process unfortunately strips the entire `/Names/Dests` lookup ta
 ### 🖥️ Interactive Web UI Dashboard
 A premium, web-based graphical interface that unifies both tools into a single browser dashboard. It allows you to drag-and-drop PDFs, customize processing parameters, view parsing metrics, and download repaired files visually.
 
+> [!NOTE]
+> For a detailed, low-level technical breakdown of the structural modifications made by Notein, how PDFs are organized, and a post-sync catalog verification audit, see the **[PDF Structural & Metadata Analysis Report](pdf_analysis_report.md)**.
+
 ***
 
 ## Tools
@@ -234,7 +237,11 @@ Both scripts follow a **never-overwrite-silently** policy:
 
 ***
 
-## Technical Background
+## Technical Background & Deep Dive Analysis
+
+If you want a thorough, low-level look at PDF binary structure, why working with PDF graphs is notoriously tough, how Notein opens and edits files under the hood, and a detailed audit of the catalog metadata restored by our scripts, please read our comprehensive deep-dive report:
+
+👉 **[PDF Structural & Metadata Analysis Report](pdf_analysis_report.md)**
 
 ### Why `/Border` defaults to visible
 
