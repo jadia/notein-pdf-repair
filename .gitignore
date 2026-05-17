@@ -14,5 +14,4 @@ wheels/
 
 # User PDFs
 *.pdf
-!FastAPI*.pdf
 
