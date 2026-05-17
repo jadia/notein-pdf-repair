@@ -11,5 +11,5 @@
 
 **FastAPI.notein.clean.synced.pdf**: This is the PDF generated after using my tools on Notein exported file and restoring the *keys* from original PDF. 
 
-**FastAPI.native.in**: The imported the original book PDF again and doodled using sylus pen on the front page and exported it into `.in` format.
+**FastAPI.native.in**: I imported the original book PDF again and doodled using sylus pen on the front page and exported it into `.in` format.
 
