@@ -14,70 +14,83 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# --- Custom Premium Sunset Boulevard Bright Theme ---
+# --- Custom Premium Ocean Depths Dark Theme ---
 st.markdown("""
 <style>
-    /* Bright Theme Core Styles */
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap');
+
+    /* Ocean Depths Dark Theme Core Styles */
     .stApp {
-        background-color: #fcfaf7; /* Warm soft cream sand background */
-        color: #264653; /* Deep teal/charcoal for premium readability */
+        background-color: #0c1524; /* Deep marine navy background */
+        color: #e2e8f0; /* Creamy off-white text for high contrast readability */
         font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     
-    /* Ensure ALL text in Streamlit is highly visible on the light background */
+    /* Ensure ALL text in Streamlit is highly visible on the dark background */
     .stApp p, .stApp span, .stApp label, .stApp li, .stApp div, .stApp th, .stApp td {
-        color: #264653 !important; /* Deep charcoal text */
-        font-weight: 500;
+        color: #e2e8f0 !important;
+        font-weight: 400;
     }
     
-    .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6 {
-        color: #264653 !important;
+    .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6 {
+        color: #ffffff !important;
+        font-family: 'Syne', sans-serif;
         font-weight: 700;
     }
     
-    /* Header styling */
-    h1 {
+    /* Header styling with solid premium cyan color */
+    .stApp h1, .stApp .stMarkdown h1, .stApp .stMarkdown h1 span {
         font-size: 2.75rem !important;
         font-weight: 800 !important;
-        background: linear-gradient(135deg, #e76f51 0%, #f4a261 50%, #2a9d8f 100%);
-        -webkit-background-clip: text !important;
-        -webkit-text-fill-color: transparent !important;
+        font-family: 'Syne', sans-serif;
+        color: #00f2fe !important;
         margin-bottom: 0.25rem !important;
         letter-spacing: -0.025em !important;
+        text-shadow: 0 0 30px rgba(0, 242, 254, 0.25);
     }
     
     .subtitle {
-        color: #4a6b6c !important; /* Muted contrast green-teal */
+        color: #a8dadc !important; /* Soft Seafoam contrast color */
         font-size: 1.1rem;
         margin-bottom: 2rem;
         font-weight: 500;
     }
     
-    /* Beautiful Premium Cards */
+    /* Beautiful Premium Glassmorphic Cards */
     .card {
-        background: #ffffff;
-        border: 1px solid rgba(231, 111, 81, 0.18);
+        background: rgba(17, 25, 40, 0.75) !important;
+        border: 1px solid rgba(0, 242, 254, 0.18) !important;
         border-radius: 16px;
         padding: 1.5rem;
         margin-bottom: 1.5rem;
-        box-shadow: 0 8px 30px rgba(38, 70, 83, 0.04);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3) !important;
+        backdrop-filter: blur(8px);
+        transition: all 0.3s ease;
+    }
+    
+    .card:hover {
+        border-color: rgba(255, 42, 133, 0.4) !important;
+        box-shadow: 0 8px 32px 0 rgba(255, 42, 133, 0.15) !important;
     }
     
     .card h3 {
-        color: #e76f51 !important; /* Warm accent header */
+        color: #ff2a85 !important; /* Neon pink accent for subheaders */
         margin-top: 0;
         margin-bottom: 0.75rem;
         font-size: 1.3rem;
+        font-weight: 700;
+        text-shadow: 0 0 10px rgba(255, 42, 133, 0.25);
     }
     
-    /* Elegant Tabs Overrides */
+    /* Elegant Tabs Overrides matching Dark Theme */
     .stTabs [data-baseweb="tab-list"] {
         gap: 8px;
-        background-color: #f3eae1; /* Soft warm sand block */
+        background-color: rgba(8, 14, 26, 0.75) !important;
         padding: 6px;
         border-radius: 12px;
         border-bottom: none !important;
         margin-bottom: 1.5rem;
+        border: 1px solid rgba(0, 242, 254, 0.15) !important;
     }
     
     .stTabs [data-baseweb="tab"] {
@@ -85,7 +98,7 @@ st.markdown("""
         padding: 0px 24px !important;
         background-color: transparent !important;
         border-radius: 8px !important;
-        color: #5c7f8a !important; /* Contrast secondary tab text */
+        color: #a8dadc !important; /* Contrast secondary seafoam text */
         font-weight: 700 !important;
         font-size: 0.95rem !important;
         border: none !important;
@@ -93,15 +106,15 @@ st.markdown("""
     }
     
     .stTabs [data-baseweb="tab"]:hover {
-        color: #264653 !important;
-        background-color: rgba(231, 111, 81, 0.06) !important;
+        color: #ff2a85 !important;
+        background-color: rgba(255, 42, 133, 0.05) !important;
     }
     
     .stTabs [aria-selected="true"] {
-        background: linear-gradient(135deg, #e76f51 0%, #f4a261 100%) !important;
+        background: linear-gradient(135deg, #00f2fe 0%, #ff2a85 100%) !important; /* Cyan to Neon Pink */
         color: #ffffff !important;
         border: none !important;
-        box-shadow: 0 4px 12px rgba(231, 111, 81, 0.25) !important;
+        box-shadow: 0 4px 12px rgba(255, 42, 133, 0.3) !important;
     }
     
     /* Active selected tab text color override to white */
@@ -109,31 +122,31 @@ st.markdown("""
         color: #ffffff !important;
     }
     
-    /* File uploader styling */
+    /* File uploader styling with dashed neon blue/cyan border */
     .stFileUploader {
-        border: 2px dashed rgba(231, 111, 81, 0.3) !important;
+        border: 2px dashed rgba(0, 242, 254, 0.3) !important;
         border-radius: 12px !important;
         padding: 1.5rem !important;
-        background-color: #ffffff !important;
+        background-color: rgba(16, 28, 48, 0.4) !important;
         transition: all 0.3s ease !important;
         margin-bottom: 1rem !important;
     }
     
     .stFileUploader:hover {
-        border-color: #e76f51 !important;
-        background-color: rgba(244, 162, 97, 0.05) !important;
-        box-shadow: 0 0 15px rgba(231, 111, 81, 0.08) !important;
+        border-color: #ff2a85 !important;
+        background-color: rgba(255, 42, 133, 0.04) !important;
+        box-shadow: 0 0 15px rgba(255, 42, 133, 0.12) !important;
     }
     
     /* Custom Toggle Switches and labels */
     .stCheckbox label span, .stCheckbox label p {
-        color: #264653 !important;
+        color: #e2e8f0 !important;
         font-weight: 600 !important;
     }
     
-    /* Action & Download Button Styling */
+    /* Action & Download Button Styling with luxurious Cyan to Pink gradient */
     .stButton > button, .stDownloadButton > button {
-        background: linear-gradient(135deg, #e76f51 0%, #f4a261 100%) !important;
+        background: linear-gradient(135deg, #00b4d8 0%, #ff2a85 100%) !important;
         color: #ffffff !important;
         border: none !important;
         border-radius: 10px !important;
@@ -141,8 +154,10 @@ st.markdown("""
         font-weight: 700 !important;
         font-size: 1rem !important;
         width: 100% !important;
-        box-shadow: 0 4px 14px rgba(231, 111, 81, 0.25) !important;
+        box-shadow: 0 4px 14px rgba(255, 42, 133, 0.3) !important;
         transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
     }
     
     /* Force white text on buttons */
@@ -152,75 +167,93 @@ st.markdown("""
     
     .stButton > button:hover:not(:disabled), .stDownloadButton > button:hover:not(:disabled) {
         transform: translateY(-2px) !important;
-        box-shadow: 0 6px 20px rgba(231, 111, 81, 0.35) !important;
-        filter: brightness(1.05) !important;
+        box-shadow: 0 6px 20px rgba(255, 42, 133, 0.45) !important;
+        filter: brightness(1.08) !important;
     }
     
     .stButton > button:active:not(:disabled), .stDownloadButton > button:active:not(:disabled) {
         transform: translateY(0px) !important;
-        box-shadow: 0 3px 10px rgba(231, 111, 81, 0.15) !important;
+        box-shadow: 0 3px 10px rgba(255, 42, 133, 0.2) !important;
     }
     
     .stButton > button:disabled {
-        background: #f1eae4 !important;
-        color: #bfaea2 !important;
+        background: rgba(16, 28, 48, 0.8) !important;
+        color: #4a5d78 !important;
         box-shadow: none !important;
         cursor: not-allowed !important;
-        border: 1px solid rgba(38, 70, 83, 0.05) !important;
+        border: 1px solid rgba(255, 255, 255, 0.05) !important;
     }
     .stButton > button:disabled span, .stButton > button:disabled p {
-        color: #bfaea2 !important;
+        color: #4a5d78 !important;
     }
     
-    /* Metrics Custom Display */
+    /* Metrics Custom Display - glowing neon pink numbers */
     [data-testid="stMetricValue"] {
         font-size: 2rem !important;
-        font-weight: 700 !important;
-        color: #e76f51 !important; /* Burnt orange value */
+        font-weight: 800 !important;
+        color: #ff2a85 !important;
+        text-shadow: 0 0 10px rgba(255, 42, 133, 0.25);
     }
     
     [data-testid="stMetricLabel"] {
         font-size: 0.85rem !important;
         font-weight: 700 !important;
-        color: #4a6b6c !important; /* Green-teal metric labels */
+        color: #00f2fe !important; /* Glowing cyan metric labels */
         text-transform: uppercase;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.08em;
     }
     
     [data-testid="stMetric"] {
-        background: #ffffff !important;
+        background: rgba(16, 28, 48, 0.75) !important;
         padding: 0.75rem 1rem !important;
         border-radius: 12px !important;
-        border-left: 4px solid #e76f51 !important;
-        border: 1px solid rgba(231, 111, 81, 0.15);
-        box-shadow: 0 4px 10px rgba(38, 70, 83, 0.03);
+        border-left: 4px solid #ff2a85 !important;
+        border: 1px solid rgba(0, 242, 254, 0.2) !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
     }
     
-    /* Banners & Info blocks styling */
+    /* Banners & Info blocks styling with neon pink borders */
     .stAlert {
         border-radius: 12px !important;
-        background-color: #ffffff !important;
-        border: 1px solid rgba(231, 111, 81, 0.2) !important;
+        background-color: rgba(16, 28, 48, 0.75) !important;
+        border: 1px solid rgba(255, 42, 133, 0.25) !important;
     }
     
     /* Radio Option styling */
     .stRadio [data-testid="stWidgetLabel"] p, .stRadio label span {
         font-weight: 600 !important;
-        color: #264653 !important;
+        color: #e2e8f0 !important;
         margin-bottom: 0.5rem !important;
     }
     
-    /* Custom Info text styles */
+    /* Custom Info text styles - gentle seafoam */
     .info-label {
         font-size: 0.9rem;
-        color: #3b5c66 !important; /* Warm readable teal */
+        color: #a8dadc !important;
         line-height: 1.5;
     }
+    
+    /* Custom Scrollbar for extreme fidelity */
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #0c1524;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: rgba(0, 242, 254, 0.3);
+        border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #ff2a85;
+    }
 </style>
+
 """, unsafe_allow_html=True)
 
 # --- Header Section ---
-st.markdown("<h1>Notein PDF Repair Toolkit</h1>", unsafe_allow_html=True)
+st.markdown("<h1 style='color: #00f2fe !important; text-shadow: 0 0 30px rgba(0, 242, 254, 0.25);'>Notein PDF Repair Toolkit</h1>", unsafe_allow_html=True)
 st.markdown("<p class='subtitle'>Surgically restore Table of Contents, named destinations, and page labels while fixing hyperlink rendering bugs.</p>", unsafe_allow_html=True)
 
 # Create two tabs
@@ -268,7 +301,7 @@ with tab_fix:
                 help="Replaces hardcoded zoom magnification arrays with null. Clicking internal links will jump to the correct page while preserving your comfortable zoom level.",
             )
         with col_opt2:
-            st.markdown("<p style='color: #818cf8; font-size: 0.85rem; font-weight: 600; text-align: right; margin-top: 4px;'>✓ Border Fix is Always Applied</p>", unsafe_allow_html=True)
+            st.markdown("<p style='color: #ff2a85; font-size: 0.85rem; font-weight: 600; text-align: right; margin-top: 4px; text-shadow: 0 0 8px rgba(255, 42, 133, 0.4);'>✓ Border Fix is Always Applied</p>", unsafe_allow_html=True)
 
     # Action Button
     st.write("") # Spacing
@@ -374,8 +407,8 @@ with tab_sync:
 
     if using_tab1_output:
         st.markdown(f"""
-        <div style='background-color: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3); padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem; font-size: 0.9rem;'>
-            📎 Reusing processed file: <b>{st.session_state['fix_output_name']}</b> (size: {len(st.session_state['fix_output_bytes']) // 1024} KB)
+        <div style='background-color: rgba(255, 42, 133, 0.08); border: 1px solid rgba(255, 42, 133, 0.3); padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem; font-size: 0.9rem; color: #a8dadc;'>
+            📎 Reusing processed file: <b style='color: #ff2a85; text-shadow: 0 0 5px rgba(255, 42, 133, 0.3);'>{st.session_state['fix_output_name']}</b> (size: {len(st.session_state['fix_output_bytes']) // 1024} KB)
         </div>
         """, unsafe_allow_html=True)
         annotated_bytes = st.session_state["fix_output_bytes"]
