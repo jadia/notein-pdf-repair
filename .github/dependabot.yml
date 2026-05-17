@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # Weekly security and updates check for Docker base images and configurations
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+  # Weekly checks for Python packages defined in pyproject.toml
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
