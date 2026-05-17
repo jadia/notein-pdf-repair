@@ -31,11 +31,14 @@ When **Notein** exports an annotated PDF it silently introduces three bugs:
 
 This project provides a surgical fix for Notein's export logic by comparing the annotated export against the original source book to restore professional-grade navigation.
 
-### `fix_pdf_annotations.py`
+### 🩹 Fix Hyperlink Borders & Zoom Snaps
 Removes the distracting black borders around hyperlinks that appear in strict renderers like **Adobe Acrobat Reader** and the native **Gnome PDF viewer** on Ubuntu. It also corrects the "zoom snap" issue: while Notein's default export forces a high-magnification zoom when clicking links (often disorienting on mobile screens), this script restores the original PDF behavior where navigation jumps to the correct page while preserving your current, comfortable zoom level.
 
-### `sync_pdf_navigation.py`
+### 🔗 Sync & Restore Navigation Structure
 Notein's export process unfortunately strips the entire `/Names/Dests` lookup table, which is critical for resolving named destinations (like "Chapter 1" or "Index"). This script recovers that lost information by using the **original clean PDF** as a reference. It copies the entire navigation structure—including the Table of Contents (TOC), page labels, and named destinations—and transplants them into the Notein-exported copy, making the document fully functional again in viewers like **Google Drive**.
+
+### 🖥️ Interactive Web UI Dashboard
+A premium, web-based graphical interface that unifies both tools into a single browser dashboard. It allows you to drag-and-drop PDFs, customize processing parameters, view parsing metrics, and download repaired files visually.
 
 ***
 
@@ -58,6 +61,14 @@ Fixes issue #3 by using the **original PDF** as a source of truth to restore bro
 - Transplants original `/PageLabels` (e.g., Roman numerals for front matter)
 - Rewrites all page indirect-references from original page objects → annotated page objects
   (both PDFs must have the same page count)
+
+### `app.py` (Streamlit Dashboard)
+
+An interactive, browser-based graphical user interface that unifies both scripts into a seamless, visual workflow.
+
+- **Smart Step Reuse:** Dynamically links both steps together. Once Tab 1 processes the annotated PDF, Tab 2 automatically offers to reuse the repaired file, eliminating redundant and tedious manual uploads.
+- **Live Visual Metrics:** Renders real-time metrics cards for pages scanned, hyperlink borders corrected, zoom snaps normalized, and outline/navigation objects copied, alongside expandable diagnostic detail panels.
+- **Privacy-First Processing:** Runs fully locally on your machine utilizing secure, automatic temporary directory contexts.
 
 ***
 
